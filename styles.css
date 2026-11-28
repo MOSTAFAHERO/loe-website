@@ -223,3 +223,12 @@ h2 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 48px); font-weight
   .contact-form { padding: 28px 22px; }
 }
 
+
+/* Contact form status + honeypot */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { margin-top: 14px; font-size: 14px; letter-spacing: 0.02em; min-height: 20px; opacity: 0; transform: translateY(4px); transition: opacity .4s ease, transform .4s ease; }
+.form-status.show { opacity: 1; transform: translateY(0); }
+.form-status.success { color: #c9a227; }
+.form-status.error { color: #d06666; }
+.contact-form button[disabled] { opacity: .6; cursor: wait; }
+.contact-form.sent input, .contact-form.sent select, .contact-form.sent textarea { opacity: .55; }

@@ -71,3 +71,52 @@ stages.forEach(stage => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAll(null);
 });
+
+// Contact form — delivers to the LOE inbox via FormSubmit (no backend needed)
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  const status = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('contactSubmit');
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!contactForm.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(contactForm).entries());
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    status.className = 'form-status';
+    status.textContent = '';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/mostafanero539@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          project_type: data.project_type,
+          message: data.message,
+          _replyto: data.email,
+          _subject: 'New project request — ' + data.name + ' (' + data.project_type + ')',
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      if (!res.ok) throw new Error('send failed');
+      contactForm.classList.add('sent');
+      contactForm.reset();
+      status.textContent = 'Request received. Our team will get back to you shortly.';
+      status.className = 'form-status show success';
+      submitBtn.textContent = 'Sent ✓';
+      setTimeout(() => {
+        contactForm.classList.remove('sent');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Request';
+        status.className = 'form-status';
+      }, 6000);
+    } catch (err) {
+      status.textContent = 'Something went wrong — please email us directly at info@landofemperor.com';
+      status.className = 'form-status show error';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Request';
+    }
+  });
+}
