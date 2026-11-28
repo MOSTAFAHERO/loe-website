@@ -34,3 +34,40 @@ const counterObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.5 });
 document.querySelectorAll('.stat-num').forEach(el => counterObserver.observe(el));
+
+
+// Interactive project showcase — tap an image to slide it right and reveal the details
+const stages = Array.from(document.querySelectorAll('.stage'));
+const closeStage = s => {
+  s.classList.remove('active');
+  s.setAttribute('aria-expanded', 'false');
+};
+const closeAll = except => stages.forEach(s => { if (s !== except) closeStage(s); });
+
+stages.forEach(stage => {
+  const toggle = () => {
+    const willOpen = !stage.classList.contains('active');
+    closeAll(stage);
+    if (willOpen) {
+      stage.classList.add('active');
+      stage.setAttribute('aria-expanded', 'true');
+      const r = stage.getBoundingClientRect();
+      if (r.top < 8 || r.bottom > window.innerHeight - 8) {
+        stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } else {
+      closeStage(stage);
+    }
+  };
+  stage.addEventListener('click', toggle);
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      toggle();
+    }
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAll(null);
+});
