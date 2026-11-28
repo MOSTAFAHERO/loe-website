@@ -86,7 +86,7 @@ if (contactForm) {
     status.className = 'form-status';
     status.textContent = '';
     try {
-      const res = await fetch('https://formsubmit.co/ajax/mostafanero539@gmail.com', {
+      const res = await fetch('https://formsubmit.co/ajax/engmostafanassif@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
@@ -113,7 +113,7 @@ if (contactForm) {
         status.className = 'form-status';
       }, 6000);
     } catch (err) {
-      status.textContent = 'Something went wrong — please email us directly at info@landofemperor.com';
+      status.textContent = 'Something went wrong — please email us directly at engmostafanassif@gmail.com';
       status.className = 'form-status show error';
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Request';
