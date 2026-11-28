@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mostafahero.github.io/loe-website/sitemap.xml
